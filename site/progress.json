@@ -44,7 +44,7 @@
           "id": "frame-rate",
           "label": "Frame rate",
           "status": "Pending",
-          "evidence": "The RTX 5060 Ti measured 5.15 FPS and 194.36 ms per frame in a stationary 60-second GPU upload sample. In a separate alternating test with Wide hashing, changed-only buffer uploads reduced sampled card traffic from 107.5 to 46.2 MB per frame. Median frame time moved from 190 to 188 ms. The November 28 upload-gap trial reached the stationary prison window and stopped at the Windows memory reserve before the planned comparison finished.",
+          "evidence": "The RTX 5060 Ti measured 5.15 FPS and 194.36 ms per frame in a stationary 60-second GPU upload sample. In a separate alternating test with Wide hashing, changed-only buffer uploads reduced sampled card traffic from 107.5 to 46.2 MB per frame. Median frame time moved from 190 to 188 ms. The November 28 upload-gap trial reached the stationary prison window and stopped at the Windows memory reserve before the planned comparison finished. The warmed retry timed out before world rendering.",
           "doneWhen": "Reduce submission, GPU, and copy-back time, then meet the published FPS target during sustained movement on the RTX 5060 Ti. Report mean, median, and 95th-percentile frame times.",
           "checks": [
             { "label": "Stationary RTX benchmark", "status": "Verified" },
@@ -63,7 +63,7 @@
           "id": "d3d12-pipelines",
           "label": "RTX pipeline checks by shader",
           "status": "Partial",
-          "evidence": "November 28, 2026. On the RTX 5060 Ti, particle visibility and alpha prefilter created D3D12 pipelines and bound them during the opening scene. Cascading Shadows created a Wave32 pipeline. The final host argument record for the first sampled indirect dispatch was 0 × 1 × 1, which launched zero workgroups. Raw R8 and all four RGBA8 channels matched before that command and before its follower. A later shadow invocation and its effect on the rendered scene still need verification. Synthetic Defrag tests verified shared-memory compare-and-swap and compact per-wave spill storage on the RTX. The actual shader's largest barrier-resume layout needs 8,068 of 8,192 dwords before scheduler and exchange state. A 128-lane CPU round trip matched the reference in both arrival orders. The first cross-wave helper still exceeds the memory limit, and the in-game Defrag pipeline still fails creation.",
+          "evidence": "November 29, 2026. On the RTX 5060 Ti, particle visibility and alpha prefilter created D3D12 pipelines and bound them during the opening scene. Cascading Shadows created a Wave32 pipeline. The first two compatible startup commands sampled in guarded replays each submitted 0 × 1 × 1 workgroups. The raw R8 and RGBA8 values matched across both captures. A dispatch with work and its effect on the rendered scene still need verification. Defrag's CPU audit tested the translator's zero initialization for unmapped vector inputs. All 18 lane-read sites fit in shared memory with the other wave parked at the first barrier. The largest uses 7,632 of 8,192 dwords before scheduling overhead. Simultaneous peak lane-read state exceeds the limit. The in-game Defrag pipeline still needs scheduler integration and RTX validation.",
           "doneWhen": "Resolve host refusals and shader translation failures for mission pipelines. Verify the required draws and dispatches during movement.",
           "checks": [
             { "label": "Create pipelines to render the first room", "status": "Verified" },
