@@ -44,7 +44,7 @@
           "id": "frame-rate",
           "label": "Frame rate",
           "status": "Pending",
-          "evidence": "The RTX 5060 Ti measured 5.15 FPS and 194.36 ms per frame in a stationary 60-second GPU upload sample. In a separate alternating test with Wide hashing, changed-only buffer uploads reduced sampled card traffic from 107.5 to 46.2 MB per frame. Median frame time moved from 190 to 188 ms. The November 28 upload-gap trial reached the stationary prison window and stopped at the Windows memory reserve before the planned comparison finished. The warmed retry timed out before world rendering.",
+          "evidence": "The RTX 5060 Ti measured 5.15 FPS and 194.36 ms per frame in a stationary 60-second GPU upload sample. In a separate alternating test with Wide hashing, changed-only buffer uploads reduced sampled card traffic from 107.5 to 46.2 MB per frame. Median frame time moved from 190 to 188 ms. The first warmed upload-gap replay timed out before world rendering. The next replay completed five alternating stationary phases per mode. Joining 256-byte gaps reduced median sampled upload ranges from 2,940 to about 2,062 per frame. Both settings measured 184 ms median.",
           "doneWhen": "Reduce submission, GPU, and copy-back time, then meet the published FPS target during sustained movement on the RTX 5060 Ti. Report mean, median, and 95th-percentile frame times.",
           "checks": [
             { "label": "Stationary RTX benchmark", "status": "Verified" },
@@ -271,6 +271,24 @@
     }
   ],
   "earlierRuns": [
+    {
+      "label": "Sparse uploads without gap joining · November 29",
+      "fps": 5.38,
+      "meanMs": 186.04,
+      "medianMs": 184,
+      "p95Ms": 201,
+      "intervals": 383,
+      "outcome": "Five phases and 71.25 seconds of measured intervals in a 200-second comparison. Stationary barred-window view, RTX 5060 Ti, Series S at 1080p, Wide hashing and runtime 5fac221. Median sampled card uploads were 46.9 MB per frame in 2,940 ranges."
+    },
+    {
+      "label": "Sparse uploads joining 256-byte gaps · November 29",
+      "fps": 5.36,
+      "meanMs": 186.50,
+      "medianMs": 184,
+      "p95Ms": 205,
+      "intervals": 410,
+      "outcome": "Five phases and 76.46 seconds of measured intervals in the same stationary comparison. Median sampled card uploads were 47.1 MB per frame in about 2,062 ranges."
+    },
     {
       "label": "Changed-only buffer uploads · alternating Wide hash test",
       "fps": 5.26,

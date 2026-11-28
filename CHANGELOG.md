@@ -5,7 +5,8 @@
 - Used the host shader translator’s zero initialization for unmapped vector inputs to reduce Defrag’s saved state. In the CPU audit, all 18 lane-read sites fit with the other wave parked at the first barrier. The largest site uses 7,632 of 8,192 dwords before scheduling overhead. The in-game pipeline remains open.
 - Checked which half of a Wave64 supplies the first active lane and where shader execution resumes after the exchange. All 266 enabled shader tests passed.
 - Captured the second compatible Cascading Shadows command on RTX. It also submitted `0 × 1 × 1` workgroups. All sampled R8 and RGBA8 values matched across the capture. A dispatch with work still needs verification.
-- The warmed RTX upload-gap trial timed out before world rendering. A gameplay timing comparison remains open.
+- The first warmed RTX upload-gap trial timed out before world rendering.
+- Retried the warmed test with one Continue input at the timing used in the earlier successful replay. In the same stationary view, joining 256-byte gaps reduced sampled upload ranges by about 30%. Both modes measured 184 ms median across five alternating phases each.
 
 ## 2026-11-28
 
