@@ -16,13 +16,13 @@
         {
           "id": "windows-memory",
           "label": "Windows memory",
-          "status": "Blocked",
-          "evidence": "The 1.5 GiB GPU upload run reached the Windows memory reserve about 35 seconds after movement began. The 2 GiB run reached the reserve during scene loading.",
+          "status": "Partial",
+          "evidence": "Earlier 1.5 GiB and 2 GiB GPU upload runs reached the Windows memory reserve. In the Nov 30 fixed sparse-upload replay, Windows stayed above the reserve during three short movement inputs and more than one minute afterward. Room transitions still need a separate test.",
           "doneWhen": "Load the checkpoint and move through the mission while staying above the existing Windows memory reserve.",
           "checks": [
             { "label": "Load with 1.5 GiB GPU upload", "status": "Verified" },
             { "label": "Scene loading with 2 GiB GPU upload", "status": "Blocked" },
-            { "label": "Memory headroom during movement", "status": "Blocked" },
+            { "label": "Memory headroom during movement", "status": "Partial" },
             { "label": "Memory during room transitions", "status": "Unverified" }
           ]
         },
@@ -37,14 +37,14 @@
           "id": "sustained-gameplay",
           "label": "Sustained gameplay",
           "status": "Unverified",
-          "evidence": "The opening room rendered after movement. Both GPU upload trials reached the Windows memory reserve and recorded zero display-driver resets.",
+          "evidence": "On Nov 30 three short pulses moved the camera away from the barred window. The new lit view was still rendering more than a minute after the final input. Sustained movement across checkpoints remains unverified.",
           "doneWhen": "Repeat a moving gameplay run through successive checkpoints without a crash, driver reset, or memory stop."
         },
         {
           "id": "frame-rate",
           "label": "Frame rate",
           "status": "Pending",
-          "evidence": "The RTX 5060 Ti measured 5.15 FPS and 194.36 ms per frame in a stationary 60-second GPU upload sample. In a separate alternating test with Wide hashing, changed-only buffer uploads reduced sampled card traffic from 107.5 to 46.2 MB per frame. Median frame time moved from 190 to 188 ms. The first warmed upload-gap replay timed out before world rendering. The next replay completed five alternating stationary phases per mode. Joining 256-byte gaps reduced median sampled upload ranges from 2,940 to about 2,062 per frame. Both settings measured 184 ms median.",
+          "evidence": "The matched stationary RTX 5060 Ti test measured 184 ms median with and without joining 256-byte upload gaps. The bridge reduced median sampled upload ranges from 2,940 to about 2,062 per frame. A separate diagnostic timed 256 settled frames at the same camera. Game command lists averaged 92.7 ms of GPU time, with 71.8 ms sampled across pipeline ranges and 15.1 ms in the four largest mesh-related ranges. The attribution covers nearby GPU commands and adds timestamp queries. The Nov 30 movement replay measured 4.23 FPS and 230 ms median across 281 intervals during three short pulses and the following view.",
           "doneWhen": "Reduce submission, GPU, and copy-back time, then meet the published FPS target during sustained movement on the RTX 5060 Ti. Report mean, median, and 95th-percentile frame times.",
           "checks": [
             { "label": "Stationary RTX benchmark", "status": "Verified" },
@@ -63,7 +63,7 @@
           "id": "d3d12-pipelines",
           "label": "RTX pipeline checks by shader",
           "status": "Partial",
-          "evidence": "November 29, 2026. On the RTX 5060 Ti, particle visibility and alpha prefilter created D3D12 pipelines and bound them during the opening scene. Cascading Shadows created a Wave32 pipeline. The first two compatible startup commands sampled in guarded replays each submitted 0 × 1 × 1 workgroups. The raw R8 and RGBA8 values matched across both captures. A dispatch with work and its effect on the rendered scene still need verification. Defrag's CPU audit fit all 18 lane-read sites with the other wave parked at the first barrier. The tightest audited role swap uses 8,144 of 8,192 dwords before scheduling overhead. A synthetic RTX test verified the shared-memory handoff in both wave orders across 256 lanes. The in-game Defrag pipeline still needs scheduler integration and RTX validation.",
+          "evidence": "November 29, 2026. On the RTX 5060 Ti, particle visibility and alpha prefilter created D3D12 pipelines and bound them during the opening scene. Cascading Shadows created a Wave32 pipeline. The first two compatible startup commands sampled in guarded replays each submitted 0 × 1 × 1 workgroups. The raw R8 and RGBA8 values matched across both captures. A dispatch with work and its effect on the rendered scene still need verification. Defrag's CPU audit fit all 18 lane-read sites with the other wave parked at the first barrier. The tightest audited role swap uses 8,144 of 8,192 dwords before scheduling overhead. A synthetic RTX test verified the shared-memory handoff in both wave orders across 256 lanes. The November 30 CPU checks distinguish both destinations of a strided Defrag store and flag overlapping writes between waves. The in-game pipeline still needs proof of its runtime addresses and progress guarantees, scheduler integration, and RTX validation.",
           "doneWhen": "Resolve host refusals and shader translation failures for mission pipelines. Verify the required draws and dispatches during movement.",
           "checks": [
             { "label": "Create pipelines to render the first room", "status": "Verified" },
@@ -271,6 +271,16 @@
     }
   ],
   "earlierRuns": [
+    {
+      "label": "Movement pulses and new camera view · November 30",
+      "fps": 4.23,
+      "meanMs": 236.39,
+      "medianMs": 230,
+      "p95Ms": 282,
+      "intervals": 281,
+      "selectionSeconds": 70,
+      "outcome": "66.43 seconds of complete intervals from the first of three short inputs and the following view. RTX 5060 Ti, Series S at 1080p, fixed zero-gap sparse uploads and runtime 5fac221. The new view stayed lit for more than a minute after input, with Windows above its memory reserve."
+    },
     {
       "label": "Sparse uploads without gap joining · November 29",
       "fps": 5.38,

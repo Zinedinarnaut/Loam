@@ -18,7 +18,7 @@ Loam is a Windows compatibility layer for Xbox Series software. It runs the game
 
 <sub>* System libraries count entries in the [Windows resolver registry](crates/victory-hle/src/modules/mod.rs). Green shader cells are named by the [GFX10 decoder](crates/victory-shader/src/gfx10/mod.rs). Gray cells include reserved values. Each 64-bit alias in VOP3 has its own cell. DXIL translation is tested separately.</sub>
 
-The opening checkpoint loads, and scripted input moved the player away from the barred window. Windows reached its memory reserve in the follow-up runs. [Playability details](https://zinedinarnaut.github.io/Loam/progress.html#roadmap-details)
+In the Nov 30 RTX replay, three scripted inputs moved the player away from the barred window. The new view stayed lit for more than a minute after the final input, and Windows stayed above its memory reserve. [Playability details](https://zinedinarnaut.github.io/Loam/progress.html#roadmap-details)
 
 **Shader translation.** Synthetic tests cover selected VOP3 and SMEM forms. The tiles track the remaining mission-level checks. [VOP3](https://zinedinarnaut.github.io/Loam/progress.html#task-shader-translation) · [SMEM](https://zinedinarnaut.github.io/Loam/progress.html#task-smem)
 
@@ -26,6 +26,7 @@ The opening checkpoint loads, and scripted input moved the player away from the 
 
 | Opening prison scene | FPS | Median frame time | P95 frame time | Intervals |
 | --- | ---: | ---: | ---: | ---: |
+| Movement pulses and new camera view, sparse uploads | 4.23 | 230 ms | 282 ms | 281 |
 | Barred-window view, sparse uploads without gap joining | 5.38 | 184 ms | 201 ms | 383 |
 | Barred-window view, sparse uploads joining 256-byte gaps | 5.36 | 184 ms | 205 ms | 410 |
 | Barred-window view, changed-only buffer uploads (alternating test) | 5.26 | 188 ms | 207 ms | 401 |
@@ -36,6 +37,10 @@ The opening checkpoint loads, and scripted input moved the player away from the 
 | Barred-window view, lower-memory preset | 3.28 | 303 ms | 328 ms | 170 |
 | Doorway view, serial hash | 3.24 | 304 ms | 330 ms | 269 |
 | Bunks view, wide hash with limited texture catch-up | 3.15 | 328 ms | 360 ms | 178 |
+
+**Nov 30 movement test.** The 70-second window starts at the first movement input and contains 66.4 seconds of complete frame intervals. Most of the sample covers the new view after input ended.
+
+**Nov 30 GPU profile.** In a settled 256-frame RTX 5060 Ti sample, game command lists averaged 92.7 ms of GPU time per frame. Measured pipeline ranges totaled 71.8 ms, with the four largest mesh-related ranges totaling 15.1 ms. The measurement uses extra timestamp queries and includes nearby GPU commands between pipeline binds.
 
 **Nov 29 sparse-upload test.** Joining 256-byte gaps cut the median sampled upload range count from 2,940 to about 2,062 per frame. Both settings measured 184 ms median on the same stationary RTX 5060 Ti replay. Each row uses five alternating phases.
 
