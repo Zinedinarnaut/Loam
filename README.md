@@ -8,7 +8,7 @@ Loam is a Windows compatibility layer for Xbox Series software. It runs the game
 
 ## Status
 
-**Nov 29 update.** Three of the four RTX pipeline checks are verified. Defrag’s CPU audit fits all 18 lane-read sites in shared memory with the other wave parked at the first barrier. The scheduler still needs to enforce that order in the game. Both sampled startup dispatches for Cascading Shadows launched zero workgroups. [Pipeline details](https://zinedinarnaut.github.io/Loam/progress.html#task-d3d12-pipelines)
+**Nov 29 update.** Three of the four RTX pipeline checks are verified. Defrag’s test shader reused overlapping shared memory in both wave orders on the RTX 5060 Ti. It preserved the expected values across all 256 synthetic lanes. The in-game scheduler still needs integration. Both sampled startup dispatches for Cascading Shadows launched zero workgroups. [Pipeline details](https://zinedinarnaut.github.io/Loam/progress.html#task-d3d12-pipelines)
 
 [![System libraries](https://zinedinarnaut.github.io/Loam/registry.svg?v=2)](https://zinedinarnaut.github.io/Loam/progress.html#registry) [![Named GFX10 ALU opcode slots](https://zinedinarnaut.github.io/Loam/gfx10-alu.svg?v=3)](https://zinedinarnaut.github.io/Loam/progress.html#shader-opcodes) [![Named GFX10 memory and export opcode slots](https://zinedinarnaut.github.io/Loam/gfx10-memory.svg?v=3)](https://zinedinarnaut.github.io/Loam/progress.html#shader-opcodes) [![Opening scene benchmark](https://zinedinarnaut.github.io/Loam/fps.svg?v=2)](https://zinedinarnaut.github.io/Loam/progress.html#benchmark)
 

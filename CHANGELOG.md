@@ -2,6 +2,7 @@
 
 ## 2026-11-29
 
+- Verified a synthetic Defrag shared-memory handoff across 256 lanes on the RTX 5060 Ti. The test preserved the restored values while the other wave published into the same storage. The tightest layout audited from the game’s shader leaves 48 dwords for all scheduler state and other overhead.
 - Used the host shader translator’s zero initialization for unmapped vector inputs to reduce Defrag’s saved state. In the CPU audit, all 18 lane-read sites fit with the other wave parked at the first barrier. The largest site uses 7,632 of 8,192 dwords before scheduling overhead. The in-game pipeline remains open.
 - Checked which half of a Wave64 supplies the first active lane and where shader execution resumes after the exchange. All 266 enabled shader tests passed.
 - Captured the second compatible Cascading Shadows command on RTX. It also submitted `0 × 1 × 1` workgroups. All sampled R8 and RGBA8 values matched across the capture. A dispatch with work still needs verification.
