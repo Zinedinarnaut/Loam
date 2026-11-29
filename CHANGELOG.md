@@ -5,6 +5,7 @@
 - Moved away from the barred window with three short inputs on the RTX 5060 Ti. The new view stayed lit for more than a minute after the last input and Windows stayed above its memory reserve. The 70-second input-and-recovery window measured 4.23 FPS, 230 ms median and 282 ms at the 95th percentile across 281 complete intervals.
 - Profiled 256 settled frames of the prison window on an RTX 5060 Ti. The four largest pipeline ranges were mesh-related and totaled 15.1 ms per frame. Named ranges include other GPU work between pipeline binds.
 - Added CPU checks for strided Defrag shared-memory stores. The checks distinguish both destinations and flag cross-wave writes that overlap another wave’s accesses. The actual shader still needs complete address and progress proofs.
+- Read the final indirect arguments for eight compatible Cascading Shadows startup calls after GPU fence completion. All eight were 0 × 1 × 1. A dispatch with work and its visible output are still pending.
 
 ## 2026-11-29
 
