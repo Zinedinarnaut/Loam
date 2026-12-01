@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-01
+
+- Traced Defrag’s shared cap from its constant-buffer binding through the leader’s shared-memory write and the group barrier. The CPU fixture isolates the read that a GPU probe needs to observe.
+- Verified that the inner Defrag compare-and-swap retry retires at least one pending lane per round with its peer parked. Given valid addressing, coherent reads and ordered atomics, a Wave64 wave needs at most 64 rounds. The enclosing loops still need a separate progress proof.
+
 ## 2026-11-30
 
 - Moved away from the barred window with three short inputs on the RTX 5060 Ti. The new view stayed lit for more than a minute after the last input and Windows stayed above its memory reserve. The 70-second input-and-recovery window measured 4.23 FPS, 230 ms median and 282 ms at the 95th percentile across 281 complete intervals.
