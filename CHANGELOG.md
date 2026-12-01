@@ -3,7 +3,8 @@
 ## 2026-12-01
 
 - Traced Defrag’s shared cap from its constant-buffer binding through the leader’s shared-memory write and the group barrier. The CPU fixture isolates the read that a GPU probe needs to observe.
-- Verified that the inner Defrag compare-and-swap retry retires at least one pending lane per round with its peer parked. Given valid addressing, coherent reads and ordered atomics, a Wave64 wave needs at most 64 rounds. The enclosing loops still need a separate progress proof.
+- Verified that the inner Defrag compare-and-swap retry retires at least one pending lane per round with its peer parked. Given valid addressing, coherent reads and ordered atomics, a Wave64 wave needs at most 64 rounds. The two enclosing scans have bounds of 1,024 slot visits per round and eight rounds when the shared cap is at most 1,024, with coherent shared memory and stable counts. Shared slot allocation can make output order observable.
+- Verified a standalone Wave32 cap observer on the RTX 5060 Ti. A reader in a different hardware wave read back 0, 1,024 and 1,025 from the expected constant-buffer word with different values beside it. The in-game cap still needs observation.
 
 ## 2026-11-30
 
