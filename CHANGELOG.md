@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-02
+
+- Added CPU checks for the Defrag cap binding. The test-only resolver rejects stale, misaligned and truncated views. A successful read of zero remains a valid sample. The game’s dispatch still needs a verified backing allocation.
+- Reproduced a three-record allocator interleaving in the Defrag fixture. Both whole-wave drain orders preserve the final count and record membership, and both produce a different indexed layout from the interleaving.
+
 ## 2026-12-01
 
 - Traced Defrag’s shared cap from its constant-buffer binding through the leader’s shared-memory write and the group barrier. The CPU fixture isolates the read that a GPU probe needs to observe.

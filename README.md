@@ -8,7 +8,7 @@ Loam is a Windows compatibility layer for Xbox Series software. It runs the game
 
 ## Status
 
-**Dec 1 update.** Three of the four RTX pipeline checks are verified. The Defrag CPU audit traced the cap from its constant buffer to the shared-memory read. It also bounded the inner compare-and-swap retry to 64 rounds with one wave parked, assuming valid addressing, coherent reads, and ordered atomics. A standalone RTX 5060 Ti test read the cap across hardware waves. The runtime cap and shared output ordering still need verification. [Pipeline details](https://zinedinarnaut.github.io/Loam/progress.html#task-d3d12-pipelines)
+**Dec 2 update.** Three of the four RTX pipeline checks are verified. Defrag’s CPU tests check the cap binding and reproduce a three-record case where allocation order changes output placement. The in-game cap and a valid schedule for the shared writes still need verification. [Pipeline details](https://zinedinarnaut.github.io/Loam/progress.html#task-d3d12-pipelines)
 
 [![System libraries](https://zinedinarnaut.github.io/Loam/registry.svg?v=2)](https://zinedinarnaut.github.io/Loam/progress.html#registry) [![Named GFX10 ALU opcode slots](https://zinedinarnaut.github.io/Loam/gfx10-alu.svg?v=3)](https://zinedinarnaut.github.io/Loam/progress.html#shader-opcodes) [![Named GFX10 memory and export opcode slots](https://zinedinarnaut.github.io/Loam/gfx10-memory.svg?v=3)](https://zinedinarnaut.github.io/Loam/progress.html#shader-opcodes) [![Opening scene benchmark](https://zinedinarnaut.github.io/Loam/fps.svg?v=2)](https://zinedinarnaut.github.io/Loam/progress.html#benchmark)
 
