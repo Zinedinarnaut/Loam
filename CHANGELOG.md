@@ -2,6 +2,7 @@
 
 ## 2026-12-02
 
+- Verified CPU checks for selecting the exact failed Defrag dispatch and reading its cap. The test-only checks reject partial descriptors, stale descriptor generations and allocations released or replaced during a read. The in-game observation is pending.
 - Added CPU checks for the Defrag cap binding. The test-only resolver rejects stale, misaligned and truncated views. A successful read of zero remains a valid sample. The game’s dispatch still needs a verified backing allocation.
 - Reproduced a three-record allocator interleaving in the Defrag fixture. Both whole-wave drain orders preserve the final count and record membership, and both produce a different indexed layout from the interleaving.
 
