@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-03
+
+- Exercised the deferred Defrag cap read end to end on the CPU. The fixture checks the original allocation’s bounds and identity, reacquires the descriptor and verifies a complete four-byte Windows read. It accepts zero and rejects partial reads and allocation replacement.
+- Built an opt-in CPU diagnostic to measure submission lock wait, descriptor materialization and deferred-list preparation separately. The opening-mission measurement is pending.
+- A guarded timing replay closed before the opening mission. Sampled Windows commit headroom stayed above the reserve, with a minimum of 17.47 GiB. The run yielded no opening-mission frame times or mesh timestamp samples.
+
 ## 2026-12-02
 
 - Verified CPU checks for selecting the exact failed Defrag dispatch and reading its cap. The test-only checks reject partial descriptors, stale descriptor generations and allocations released or replaced during a read. The in-game observation is pending.
