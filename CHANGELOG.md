@@ -2,6 +2,8 @@
 
 ## 2026-12-03
 
+- Added CPU tests for the Defrag table at command recording. The tracker requires a qualified compute root and a current heap, rejects stale and cross-list bindings, and excludes bundle command lists. Runtime observation is still pending.
+- The menu test found two Direct3D entries with the same RTX 5060 Ti name and distinct adapter IDs. The diagnostics selector now accepts the exact ID and rejects ambiguous matches. CPU tests and adapter inventory queries passed. A live replay with the exact selector is still pending.
 - Exercised the deferred Defrag cap read end to end on the CPU. The fixture checks the original allocation’s bounds and identity, reacquires the descriptor and verifies a complete four-byte Windows read. It accepts zero and rejects partial reads and allocation replacement.
 - Built an opt-in CPU diagnostic to measure submission lock wait, descriptor materialization and deferred-list preparation separately. The opening-mission measurement is pending.
 - A guarded timing replay closed before the opening mission. Sampled Windows commit headroom stayed above the reserve, with a minimum of 17.47 GiB. The run yielded no opening-mission frame times or mesh timestamp samples.

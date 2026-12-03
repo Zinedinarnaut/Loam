@@ -8,7 +8,7 @@ Loam is a Windows compatibility layer for Xbox Series software. It runs the game
 
 ## Status
 
-**Dec 3 update.** Three of the four RTX pipeline checks are verified. The Defrag CPU test now reads the cap through the Windows memory API and rejects a changed descriptor or allocation. The latest timing replay received a window-close event before the opening mission. The in-game cap and frame-time measurements are still pending. [Pipeline details](https://zinedinarnaut.github.io/Loam/progress.html#task-d3d12-pipelines)
+**Dec 3 update.** Three of the four RTX pipeline checks are verified. Defrag’s CPU tests now track the compute binding at command recording and reject stale state after a heap change or list reset. The menu test found two Direct3D entries with the same RTX name. An exact adapter selector passed CPU checks. The in-game cap and 33.3 ms target still need verification. [Pipeline details](https://zinedinarnaut.github.io/Loam/progress.html#task-d3d12-pipelines)
 
 [![System libraries](https://zinedinarnaut.github.io/Loam/registry.svg?v=2)](https://zinedinarnaut.github.io/Loam/progress.html#registry) [![Named GFX10 ALU opcode slots](https://zinedinarnaut.github.io/Loam/gfx10-alu.svg?v=3)](https://zinedinarnaut.github.io/Loam/progress.html#shader-opcodes) [![Named GFX10 memory and export opcode slots](https://zinedinarnaut.github.io/Loam/gfx10-memory.svg?v=3)](https://zinedinarnaut.github.io/Loam/progress.html#shader-opcodes) [![Opening scene benchmark](https://zinedinarnaut.github.io/Loam/fps.svg?v=2)](https://zinedinarnaut.github.io/Loam/progress.html#benchmark)
 
