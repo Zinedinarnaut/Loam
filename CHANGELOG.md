@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-04
+
+- Created a D3D12 device on the desktop-connected RTX 5060 Ti using its exact adapter ID. The input-free startup saved a 9.7 MB partial pipeline cache. The window closed before the menu or opening mission could be verified.
+- Verified that Defrag’s test observer preserves a pending pipeline decision if the worker later reports failure. Existing pipeline readiness and scheduling tests passed.
+
 ## 2026-12-03
 
 - Added CPU tests for the Defrag table at command recording. The tracker requires a qualified compute root and a current heap, rejects stale and cross-list bindings, and excludes bundle command lists. Runtime observation is still pending.
