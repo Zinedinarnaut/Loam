@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-05
+
+- Verified that the 98.5 MB pipeline cache reloads on the refreshed RTX 5060 Ti adapter ID. A 45-second input-free startup skipped the optional memory scan and retained normal memory reporting and guard checks. Captured frames stayed black.
+- Verified Defrag’s root signature identity through the guest root, compute pipeline, and command-list APIs in CPU tests. Clearing or resetting the list invalidates the recorded binding. Releasing the root makes a previously recorded identity ineligible.
+
 ## 2026-12-04
 
 - Reloaded the 9.7 MB RTX 5060 Ti pipeline cache and archived a 98.5 MB replacement after a 185-second input-free startup. Captured frames were black, and the game never reached the opening mission.
