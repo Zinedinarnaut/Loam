@@ -2,6 +2,8 @@
 
 ## 2026-12-04
 
+- Reloaded the 9.7 MB RTX 5060 Ti pipeline cache and archived a 98.5 MB replacement after a 185-second input-free startup. Captured frames were black, and the game never reached the opening mission.
+- Confirmed Defrag’s `b5, space1` binding from the exact shader’s resource metadata. CPU tests verified that the root recorded at pipeline creation and the bound root must refer to the same live object. In-game root binding remains unverified.
 - Created a D3D12 device on the desktop-connected RTX 5060 Ti using its exact adapter ID. The input-free startup saved a 9.7 MB partial pipeline cache. The window closed before the menu or opening mission could be verified.
 - Verified that Defrag’s test observer preserves a pending pipeline decision if the worker later reports failure. Existing pipeline readiness and scheduling tests passed.
 
