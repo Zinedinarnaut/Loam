@@ -8,7 +8,7 @@ Loam is a Windows compatibility layer for Xbox Series software. It runs the game
 
 ## Status
 
-**Dec 5 update.** Defrag’s CPU tests now reject a rewritten descriptor, a released root signature or heap, and a fence completion from another queue. The RTX 5060 Ti reloaded the 98.5 MB pipeline cache during an earlier startup check, which stayed black. The 33.3 ms target still needs a gameplay run. [Progress details](https://zinedinarnaut.github.io/Loam/progress.html)
+**Dec 6 update.** An RTX 5060 Ti startup sampled a 7.82 GiB drop in Windows commit headroom before the first capture. All 14 captures were black. The 33.3 ms target still needs an opening-mission run. [Progress details](https://zinedinarnaut.github.io/Loam/progress.html)
 
 [![System libraries](https://zinedinarnaut.github.io/Loam/registry.svg?v=2)](https://zinedinarnaut.github.io/Loam/progress.html#registry) [![Named GFX10 ALU opcode slots](https://zinedinarnaut.github.io/Loam/gfx10-alu.svg?v=3)](https://zinedinarnaut.github.io/Loam/progress.html#shader-opcodes) [![Named GFX10 memory and export opcode slots](https://zinedinarnaut.github.io/Loam/gfx10-memory.svg?v=3)](https://zinedinarnaut.github.io/Loam/progress.html#shader-opcodes) [![Opening scene benchmark](https://zinedinarnaut.github.io/Loam/fps.svg?v=2)](https://zinedinarnaut.github.io/Loam/progress.html#benchmark)
 

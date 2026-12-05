@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-06
+
+- Recorded all 46 Windows commit guard samples during a 45-second RTX 5060 Ti startup. Headroom went from 19.02 GiB before resume to 11.20 GiB on the first poll and reached 7.95 GiB at its lowest. The run reloaded the 98.5 MB pipeline cache. All 14 captures were black.
+- Verified in three isolated CPU tests that Windows write-watch detects identical descriptor writes through the creation and copy APIs and a direct memory store. Defrag’s in-game descriptor tracking remains open.
+
 ## 2026-12-05
 
 - Verified that the 98.5 MB pipeline cache reloads on the refreshed RTX 5060 Ti adapter ID. A 45-second input-free startup skipped the optional memory scan and retained normal memory reporting and guard checks. Captured frames stayed black.
