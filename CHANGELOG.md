@@ -4,6 +4,8 @@
 
 - Verified that the 98.5 MB pipeline cache reloads on the refreshed RTX 5060 Ti adapter ID. A 45-second input-free startup skipped the optional memory scan and retained normal memory reporting and guard checks. Captured frames stayed black.
 - Verified Defrag’s root signature identity through the guest root, compute pipeline, and command-list APIs in CPU tests. Clearing or resetting the list invalidates the recorded binding. Releasing the root makes a previously recorded identity ineligible.
+- Extended Defrag’s CPU fixture through simulated submission and fence completion. It accepts a valid zero cap value and rejects an identical-byte descriptor rewrite, a released heap or root signature, and completion from another queue.
+- Compared write-watch journal assembly with four Windows write-watch replies in a CPU fixture. Direct insertion preserved the ordered dirty-page generations and removed one temporary buffer of 8–32 bytes for each dirty reply.
 
 ## 2026-12-04
 
